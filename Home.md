@@ -95,3 +95,35 @@ Tips voor artikelen:
 ***
 
 **Label A met Gavin Ligthart**  
+Gavin is een oud CMD'er en nu frontend developer bij Label A.
+Label A is een digital agency, 60 man met 2 kantoren, digitale platformen & app. Werken met scrum.
+
+Frontend team heeft 11 developers, veel cmd'ers(ook andere opleidingen/steden).
+Veel web platformen/applicaties, maar tegenwoordig ook mobiele applicaties.
+
+Stack: ze werken voornamelijk met React en typescript.
+Label A heeft eigen boilerplate; [prime.labela.nl](prime.labela.nl)
+
+Werkwijze:
+veel ontwikkelingen in de frontend wereld, dat maakt het lastig, maar wel interessant.
+Ze(de developers) hebben een maandelijkse sync om nieuwe dingen aan elkaar te presenteren.
+Workshops geven, zodat je echt als team up-to-date bent.
+Ze checken vaak elkaars code met merge requests, zodat kennis over alle developers verspreid. Echt als één team en wel up-to-date en innovatie gericht.
+
+**Fastis**  
+Fastis is een product van Label A.
+Een roosterprogramma voor huisartsenposten met automatische roosters.
+Deze roosters worden dan voor een heel jaar gemaakt, dit maakt het best complex.
+Het systeem:  
+Huisarts geeft eerst voorkeuren op, dan kijkt een algoritme naar alle voorkeuren en die creërt een rooster. Dit rooster kan daarna nog gewijzigd worden.
+Het heeft ook een permissie systeem, verschillende rollen zoals huisarts en roostermakers.
+
+Flow van een huisarts als je met fastis werkt:  
+![image](https://user-images.githubusercontent.com/58043913/110126996-58fdf600-7dc5-11eb-9231-f8e58efd4db3.png)  
+
+Stappenplan:  
+Wat is de kern functionaliteit?
+
+![image](https://user-images.githubusercontent.com/58043913/110127582-17217f80-7dc6-11eb-976e-64c14f07ea75.png)
+
+React componenten met elkaar laten communiceren dmv een wrapper en redux.
