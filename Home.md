@@ -55,3 +55,43 @@ Dept case: **univé innovatie**
 
 _Waarom beta?_  
 ![image](https://user-images.githubusercontent.com/58043913/110121980-55677080-7dbf-11eb-80f5-71017217e048.png)  
+
+Proces  
+![image](https://user-images.githubusercontent.com/58043913/110122315-c149d900-7dbf-11eb-9941-153684e25858.png)  
+1. Conceptontwikkeling 
+1. Gebruiksonderzoek: echt met mensen praten. Ook enquetes
+1. leadgenerator: basic pagina om te kijken of mensen er iets mee zouden doen
+
+**Concept ontwikkeling**  
+Verschillende ideeën bedenken; zoals:
+1. auto delen
+1. upgraden naar levensfase  
+![image](https://user-images.githubusercontent.com/58043913/110122500-ff46fd00-7dbf-11eb-905f-a602f909e566.png)  
+1. Flex contracten
+
+**Lead generator**  
+Vertellen wat het concept is op de pagina. En al wat leuke features om mensen te trekken.
+
+Tech  
+React gebruikt omdat dat makkelijker is met SPA.  
+nextjs zodat html geindexeerd kan worden voor Google
+
+Data  
+![image](https://user-images.githubusercontent.com/58043913/110123369-1a663c80-7dc1-11eb-9d38-8f0d84769348.png)  
+
+Uitdaging zat in de formulieren, gebruikte ze reactfinalform voor.
+React ook voor states van data en formulieren/flow/stappen  
+Ook met local storage gewerkt.
+
+_Hoe ga je om met veranderingen in het vakgebied?_  
+Bij dept hebben ze een development community met bollebozen die dat soort dingen bijhouden.
+In een grote organisatie is het lastig om snel te switchen.
+Klanten die bijvoorbeeld een groot project in angular heeft moeten ze dan omschrijven/refactoren in een react flow.
+
+Tips voor artikelen:  
+* typescript
+* kennis hebben van ontwerp of development, samen werken tussen 2 teams/afdelingen
+
+***
+
+**Label A met Gavin Ligthart**  
