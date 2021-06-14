@@ -17,13 +17,17 @@ Stel je hebt een web app voor nieuwsartikelen met Node.js & express.
 
 _server.js_
 ```js
-app.get("/overview", async (req, res) => {
-  const articles = await db.get("articles");
-  articles.sort();
+app.get("/overview", async (req, res) => { // request on /overview
+  const articles = await db.get("articles"); // artikelen opvragen uit database
 
-  res.render("overviewPage", {
+  articles.sort(); // voeg logica & verwerkingen toe op de artikelen
+
+  res.render("overviewPage", { // render en serveer de overview pagina met de opgevraagde nieuws artikelen
     articles
   })
 
 })
 ```
+Dit stukje code wordt elke keer uitgevoerd als een bezoeker de pagina opvraagt.
+
+Bij een statische app worden van te voren voor alle nieuws artikelen de pagina's al gebuild.
