@@ -1,4 +1,4 @@
-# Staatisch builden en serveren van je webpagina's
+# Statisch builden en serveren van je webpagina's
 
 "Normale" web-apps met servers serveren alle pagina's & content dynamisch. Bij elke request worden pagina-templates gerenderd en geserveerd. Bij dit renderen kunnen er veel stappen komen kijken, zoals data ophalen uit een database, data ophalen van een API, data aanpassen, etc. Bij data dat snel update en ook up-to-date **moet ** zijn is dit wel van belang.  
 Maar als je data & content hebt dat niet constant aangepast wordt is statisch builden & serveren van je web-pagina's erg interessant.
@@ -63,6 +63,9 @@ _buildFiles.js_
 ```js
 const ejs = require("ejs"); // kan ook een andere template engine zijn
 const fs = require("fs"); // file system, zit ingebouwd in node.js
+const gulp = require("gulp");
+const cleanCss = require("gulp-clean-css");
+const concat = require("gulp-concat");
 
 async function generateHTML() {
   const articles = await db.get("articles");
@@ -81,4 +84,21 @@ async function generateHTML() {
   })
 
 }
+
+function generateAssets() {
+/*
+  dit zijn optionele stappen, gulp zorgt ervoor dat de css bestanden kleiner worden en het maar 1 bestand wordt,
+  zodat je telkens maar 1 css bestand hoeft te serveren, hierdoor gaat het serveren nog sneller.
+  dit kan je ook met js & andere statische bestanden doen op dezelfde manier
+*/
+  gulp.src([
+    "./static/styles/*.css"
+  ])
+  .pipe(cleanCss()) // minifies the CSS files
+  .pipe(concat("main.css")) // concat all css files to one file
+  .pipe(gulp.dest("./dist/styles/"))
+}
+
+generateHTML()
+generateAssets()
 ```
