@@ -30,4 +30,19 @@ app.get("/overview", async (req, res) => { // request on /overview
 ```
 Dit stukje code wordt elke keer uitgevoerd als een bezoeker de pagina opvraagt.
 
-Bij een statische app worden van te voren voor alle nieuws artikelen de pagina's al gebuild.
+Bij een statische app wordt van te voren voor alle nieuws artikelen de pagina's al gebuild.  
+Dit kan je als volgt doen:
+
+* Je stopt je gebuilde pagina's in een map, bijvoorbeeld de `dist` map.
+* Deze `dist` map moet je bij elke build weer leeg maken zodat deze map wel up-to-date blijft en geen oude pagina's overhoud.
+
+package.json_
+```js
+scripts: {
+  prebuild: "node scripts/clearDist.js"
+  build: "node scripts/buildFiles.js"
+}
+```
+In je package.json zet je je build commands, de server voert deze bij het opstarten/deployen van je app uit.
+
+_clearDist.js_
