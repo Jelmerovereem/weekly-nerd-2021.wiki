@@ -37,10 +37,10 @@ Dit kan je als volgt doen:
 * Deze `dist` map moet je voor elke build weer leeg maken zodat deze map wel up-to-date blijft en geen oude pagina's overhoud.
 
 _package.json_
-```js
+```json
 scripts: {
-  prebuild: "node scripts/clearDist.js"
-  build: "node scripts/buildFiles.js"
+  "prebuild": "node scripts/clearDist.js",
+  "build": "node scripts/buildFiles.js"
 }
 ```
 In je package.json zet je je build commands, de server voert deze bij het opstarten/deployen van je app uit.
@@ -102,3 +102,7 @@ function generateAssets() {
 generateHTML()
 generateAssets()
 ```
+
+En voila, je pagina's zijn statisch gegenereerd bij elke build.
+Je kan deze builds nog verder uitbreiden door nog meer pagina's te builden en/of technieken toe te passen. Dat ligt aan jouw project en je needs hiervoor.
+Bij dit voorbeeld voor de nieuwsartikelen zou je bij elke nieuwe artikel een nieuwe build kunnen laten uitvoeren.
