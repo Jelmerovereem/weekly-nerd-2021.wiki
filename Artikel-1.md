@@ -9,3 +9,4 @@ Om beter de voordelen te begrijpen van statisch builden gaan we even een vergeli
 
 [Bron](https://about.gitlab.com/blog/2016/06/03/ssg-overview-gitlab-pages-part-1-dynamic-x-static/)
 
+Deze afbeelding verduidelijkt wat ik in het begin zei, bij dynamisch serveren moet de server bij elke request allemaal stappen doorlopen(processing), bij statisch serveren hoeft de server alleen de opgevraagde pagina terug te sturen, zonder allemaal stappen door te lopen. Dit kan erg veel tijd winnen. 
