@@ -1,1 +1,1 @@
-# Artikel 1
+# Static builden van je webpagina's
