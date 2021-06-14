@@ -9,4 +9,21 @@ Om beter de voordelen te begrijpen van statisch builden gaan we even een vergeli
 
 [Bron](https://about.gitlab.com/blog/2016/06/03/ssg-overview-gitlab-pages-part-1-dynamic-x-static/)
 
-Deze afbeelding verduidelijkt wat ik in het begin zei, bij dynamisch serveren moet de server bij elke request allemaal stappen doorlopen(processing), bij statisch serveren hoeft de server alleen de opgevraagde pagina terug te sturen, zonder allemaal stappen door te lopen. Dit kan erg veel tijd winnen. 
+Deze afbeelding verduidelijkt wat ik in het begin zei, bij dynamisch serveren moet de server bij elke request allemaal stappen doorlopen(processing), bij statisch serveren hoeft de server alleen de opgevraagde pagina terug te sturen, zonder allemaal stappen door te lopen. Dit kan erg veel tijd winnen.
+
+## Voorbeelden
+Eerst een voorbeeld over dynamisch serveren:  
+Stel je hebt een web app voor nieuwsartikelen met Node.js & express.
+
+_server.js_
+```js
+app.get("/overview", async (req, res) => {
+  const articles = await db.get("articles");
+  articles.sort();
+
+  res.render("overviewPage", {
+    articles
+  })
+
+})
+```
