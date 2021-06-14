@@ -1,1 +1,1 @@
-# Artikel 2
+# Het maken van je eigen NPM package
