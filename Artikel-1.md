@@ -34,9 +34,9 @@ Bij een statische app wordt van te voren voor alle nieuws artikelen de pagina's 
 Dit kan je als volgt doen:
 
 * Je stopt je gebuilde pagina's in een map, bijvoorbeeld de `dist` map.
-* Deze `dist` map moet je bij elke build weer leeg maken zodat deze map wel up-to-date blijft en geen oude pagina's overhoud.
+* Deze `dist` map moet je voor elke build weer leeg maken zodat deze map wel up-to-date blijft en geen oude pagina's overhoud.
 
-package.json_
+_package.json_
 ```js
 scripts: {
   prebuild: "node scripts/clearDist.js"
@@ -46,3 +46,39 @@ scripts: {
 In je package.json zet je je build commands, de server voert deze bij het opstarten/deployen van je app uit.
 
 _clearDist.js_
+```js
+const rimraf = require("rimraf"); // npm package voor het verwijderen van bestanden
+/* of */
+import rimraf from "rimraf";
+
+rimraf("./dist/*", () => console.log("cleared dist")); // verwijder alle bestanden & sub-mappen in de dist map
+```
+
+Bij het builden van alle bestanden moet je een paar stappen doorgaan:
+1. HTML pagina's genereren
+2. assets zoals css en js files kopiëren & plakken
+3. statische assets zoals images kopiëren & plakken
+
+_buildFiles.js_
+```js
+const ejs = require("ejs"); // kan ook een andere template engine zijn
+const fs = require("fs"); // file system, zit ingebouwd in node.js
+
+async function generateHTML() {
+  const articles = await db.get("articles");
+
+  // overview pagina renderen
+  const overviewHtml = await ejs.renderFile("views/overviewPage.ejs", {articles}, {/*bepaalde options*/})
+  fs.writeFile("./dist/overview.html", overviewHtml, (err) => {
+    // vang error op
+})
+
+  articles.forEach(article => {
+    const html = await ejs.renderFile("views/articleTemplate.ejs", {articleContent, articleMetadata}, {/*bepaalde options*/});
+    fs.writeFile(`./dist/article/${articleName}.html`, html, (err) => {
+      // vang error op
+    })
+  })
+
+}
+```
