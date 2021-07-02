@@ -23,12 +23,19 @@ De timing van een cron job heeft 5 delen:
 
 [Bron](https://help.hosticron.com/how-to-setup-cron-job-in-directadmin/)
 
-Je bent helemaal vrij in het invullen van deze timer. Je kan heel specifiek zijn door middel van alle 5 delen in te vullen, bijvoorbeeld:
+Je bent helemaal vrij in het invullen van deze timer.
+
+Als we iets **elke minuut** willen uitvoeren:
+```
+* * * * *
+```
+
+Je kan ook heel specifiek zijn door middel van alle 5 delen in te vullen, bijvoorbeeld:
 ```
 0 17 2 7 5
 ```
 
-Dit geeft aan dat om 17:00 op 2 juli, vrijdag iets moet worden uitgevoerd.
+Dit geeft aan dat om **17:00 op 2 juli, vrijdag** iets moet worden uitgevoerd.
 
 Maar je kan ook minder specifiek zijn door middel van een deel te vervangen met een *. Dit betekent dat elke mogelijkheid van dat deel geldt.  
 Stel we vullen dit in:
@@ -38,16 +45,43 @@ Stel we vullen dit in:
 
 Dit representeert elke "day of week". Dus nu wordt elke 2 juli om 17:00 iets uitgevoerd i.p.v. dat het een vrijdag **moet** zijn.
 
-#### Nog één voorbeeld
+Dit zijn de basics voor een cron job, er zijn nog meer mogelijkheden om de timing in te stellen, bijvoorbeeld om elke 30 minuten iets uit te voeren. Kijk hiervoor op google of kijk [hier](https://ostechnix.com/a-beginners-guide-to-cron-jobs/#cron-jobs-tutorial).
 
-Als we iets elke minuut willen uitvoeren:
+### Commando/functie die uitgevoerd moet worden
+Nadat je de timing hebt bepaald kan je de commando/functie noemen die dan uitgevoerd moet worden. Normaal gezien maak je in je terminal een cron job aan met:
 ```
-* * * * *
+$ crontab -e
 ```
 
+En schrijf je je cron job zo:
+```
+* * * * * /path/to/script/script.sh
+```
+
+## Cron jobs in Node.js
+In Node.js kan je ook cron jobs maken en gebruiken met behulp van een npm package zoals [node-cron](https://www.npmjs.com/package/node-cron).
+
+Nadat je deze package hebt geïnstalleerd in je project gebruik je dit als volgt:
+```js
+const cron = require('node-cron');
+
+cron.schedule('0 17 2 7 *', () => {
+  console.log('Deze log wordt uitgevoerd op elke 2 juli om 17:00')
+})
+
+// of
+
+function sendNewsLetter() {
+  mail.send();
+}
+
+cron.schedule('0 17 2 7 *', sendNewsLetter);
+```
+
+Er zijn nog meer functies die deze package aanbied, kijk daarvoor in de documentatie van je package.
 
 
 ## Bronnen
-[A Beginners Guide To Cron Jobs](https://ostechnix.com/a-beginners-guide-to-cron-jobs/)
-[Scheduling Tasks with Cron Jobs
+* [A Beginners Guide To Cron Jobs](https://ostechnix.com/a-beginners-guide-to-cron-jobs/)
+* [Scheduling Tasks with Cron Jobs
 ](https://code.tutsplus.com/tutorials/scheduling-tasks-with-cron-jobs--net-8800)
