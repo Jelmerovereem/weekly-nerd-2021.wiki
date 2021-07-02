@@ -1,5 +1,5 @@
 # Het maken van je eigen NPM package
-Ik heb onlangs mijn eigen simpele [NPM package](https://docs.npmjs.com/about-packages-and-modules) gemaakt. En heb dit erg positief ervaren.
+Ik heb onlangs mijn [eigen](https://www.npmjs.com/package/localhost-logger) simpele [NPM package](https://docs.npmjs.com/about-packages-and-modules) gemaakt. En heb dit erg positief ervaren.
 
 <img src="https://res.cloudinary.com/practicaldev/image/fetch/s--UBzZNi8---/c_imagga_scale,f_auto,fl_progressive,h_420,q_auto,w_1000/https://thepracticaldev.s3.amazonaws.com/i/s5c8esu3d7ppmotmb95l.jpg" width="500">
 
@@ -73,4 +73,12 @@ Na het maken van de functionaliteit wil je je package publiceren naar de npm reg
 Eerst moet je hiervoor een account hebben in de registry, dat kan [hier](https://www.npmjs.com/signup).  
 Zodra je deze hebt gemaakt moet je in je terminal inloggen met dit account, dit doe je met `npm login`
 
-dit doe je met `npm publish`.
+Als je een account hebt en bent ingelogd run je `npm publish` om je package online te zetten op de registry!  
+En klaar ben je. Je package staat nu online op de npm registry.
+
+## Documenteren
+Het is nu erg vaag voor gebruikers hoe ze jouw package moeten gebruiken, het is daarom handig om een (korte) documentatie te schrijven. Dit kan je doen in de readme van je git(hub) repo, je moet hiervoor wel in je `package.json` goed je _repository object_ en _homepage entry_ invullen.
+
+In je documentatie schrijf je in het kort wat je package inhoudt.  
+Daarna laat je met code snippets zien hoe de gebruiker je package kan gebruiken.  
+Bekijk [hier](https://github.com/Jelmerovereem/localhost-logger/blob/main/README.md) de korte documentatie die ik heb geschreven.
